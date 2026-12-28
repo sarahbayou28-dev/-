@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amiri", Georgia, serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #09090B;
+  --color-charcoal: #141417;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3E5AB;
+  --color-gold-deep: #9F7C1E;
+}
+
+@layer base {
+  html {
+    background-color: #09090B;
+    color: #FAFAFA;
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Amiri", Georgia, serif;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #F3E5AB 0%,
+    #D4AF37 32%,
+    #FFF6D6 50%,
+    #D4AF37 68%,
+    #9F7C1E 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 8s linear infinite;
+}
+
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 48%, #B48A1E 100%);
+  color: #09090B;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-gradient-btn:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 8px 28px -8px rgba(212, 175, 55, 0.45);
+}
+
+.gold-gradient-btn:active {
+  transform: scale(0.985);
+}
+
+.gold-hairline {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.glass-surface {
+  background: rgba(20, 20, 23, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawer-in-rtl {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-rtl {
+  animation: drawer-in-rtl 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text {
+    animation: none;
+    background-position: 50% center;
+  }
+  .animate-modal-in,
+  .animate-drawer-rtl {
+    animation: none;
+  }
+}

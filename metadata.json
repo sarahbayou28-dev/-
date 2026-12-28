@@ -1,0 +1,6 @@
+{
+  "name": "اكسيسوارات ألاء عند وائل — Accessoires Alaa",
+  "description": "متجر فاخر للإكسسوارات والفضة الإيطالية 925 والساعات وبوكسات الهدايا والحفر بالاسم في عين بوسيف، المدية — التوصيل لجميع ولايات الجزائر والدفع عند الاستلام.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
